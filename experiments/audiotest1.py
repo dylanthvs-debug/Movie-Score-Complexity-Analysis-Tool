@@ -32,7 +32,7 @@ print("librosa duration: ", duration_librosa, "seconds")
 # Deterimining the frequency of the note:
 # Create a variable named "frequencies" that creates an array of
 # the detected frequencies and harmonics of the piano note "A4".
-frequencies = librosa.yin(y=y, fmin=200, fmax=1000, sr=sr)
+frequencies = librosa.yin(y=y, fmin=21.544, fmax=1000, sr=sr)
 
 # Output the array of frequencies detected by the librosa.yin() function
 print(frequencies)
@@ -74,7 +74,7 @@ plt.xlim(0, 1)
 plt.title("First Second of Audio - Piano A4")
 plt.xlabel("Time (seconds)")
 plt.ylabel("Amplitude")
-plt.show()
+#plt.show()
 
 # Analysing the frequency spectrum:
 # Creating an audio slice:
@@ -86,7 +86,7 @@ plt.show()
 # Indexing the start and end of the audio sample using an integer array:
 
 # Starting index as an integer:
-start = int(0.1*sr)
+start = int(0*sr)
 # End index as an integer:
 end = int(0.4*sr)
 
@@ -110,7 +110,7 @@ import numpy as np
 # np calls the library
 # fft is for fast fourier transforms
 # rfft is designed for real-valued input signals (non-negative frequency components)
-fft_result = np.fft.rfft(y_segment)
+fft_result = np.fft.fft(y_segment)
 
 # Calculating magnitudes of the FFT Harmonics:
 # np.abs() calculates absolute value of each element.
@@ -126,7 +126,7 @@ print("Number of FFT bins:", len(seg_mag))
 # Calculate the frequency associate with each bin:
 # d = 1/sr is the period between samples, derived from T = 1/f
 # rfftfreq arguments are number of samples in segment, and time (s) between samples
-seg_freqs = np.fft.rfftfreq(len(y_segment), d=1/sr)
+seg_freqs = np.fft.fftfreq(len(y_segment), d=1/sr)
 
 # Printing Harmonic frequencies for the note A4:
 print("Frequency at bin 132:", seg_freqs[132], "Hz")
@@ -137,11 +137,11 @@ print("Frequency at bin 132:", seg_freqs[396], "Hz")
 # Plot spectrum using magnitude as y-axis and frequency as x-axis:
 plt.figure(3)
 plt.plot(seg_freqs, seg_mag)
-plt.title("Frequency Spectrum between 0.1 and 0,4 seconds")
+plt.title("Frequency Spectrum between 0.0 and 0.4 seconds")
 plt.xlabel("Frequency")
 plt.ylabel("Amplitude")
 plt.xlim(0,2000)
-plt.show()
+#plt.show()
 
 # Analysis using Spectrogram:
 # Using the Short Time Fourier Transform to analyse overlapping windows without loss
@@ -181,3 +181,23 @@ peak_mag = seg_mag[peak_index]
 
 print("Strongest Frequency: ", peak_freq, "Hz")
 print("Strongest Magnitude: ", peak_mag)
+
+# Finding FFT bin to Corresponding Frequencies under investigation:
+# We subtract 440 Hz from each frequency in the frequency bin
+# We find the absolute value of each frequency in the array
+# This tells us how far each frequency is from 440 Hz 
+# np.argmin returns the index of the smallest value in the array
+index_440 = np.argmin(np.abs(seg_freqs - 440))
+index_880 = np.argmin(np.abs(seg_freqs - 880))
+
+# Accessing the magnitude of the corresponding indexes
+mag_440 = seg_mag[index_440]
+mag_880 = seg_mag[index_880]
+
+# Outputting the magnitudes referencing earlier function calls:
+print("Magnitude at 440 Hz: ", mag_440)
+print("Magnitude at 880 Hz:", mag_880)
+
+if mag_440 > 0:
+    ratio = mag_880 / mag_440
+    print("Amplitude Ratio, (880/440): ", ratio)
