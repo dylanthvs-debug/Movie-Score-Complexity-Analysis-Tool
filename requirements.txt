@@ -1,6 +1,6 @@
-Movie Score Complexity Analysis Tool Requirements
+# Movie Score Complexity Analysis Tool Requirements
 
-The following Python libraries must be installed for the tool to function as intended:
+# The following Python libraries must be installed for the tool to function as intended:
 streamlit
 librosa
 numpy
