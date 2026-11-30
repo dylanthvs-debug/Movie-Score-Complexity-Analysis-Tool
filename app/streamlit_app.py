@@ -24,7 +24,7 @@ if st.button("Start Analysis", type="primary"):
         st.session_state["audio_filename"] = audio_file.name
 
         st.session_state["midi_bytes"] = (
-            midi_file.getvalue() if midi_file is not None else NotImplemented
+            midi_file.getvalue() if midi_file is not None else None
         )
         st.session_state["midi_filename"] = (
             midi_file.name if midi_file is not None else None
