@@ -8,3 +8,4 @@ def load_audio_bytes(audio_bytes):
         mono=True,
     )
     return audio, sample_rate
+
