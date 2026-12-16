@@ -11,7 +11,7 @@ audio_bytes = st.session_state.get("audio_bytes")
 
 if audio_bytes is None:
     st.warning("No audio file received. Start from the upload page.")
-    st,stop()
+    st.stop()
 
 audio_name = st.session_state.get("audio_filename")
 audio, sample_rate = load_audio_bytes(audio_bytes)
